@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+</head>
+  <meta charset="UTF-8">
+  <title>Tormenta de Amor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pacifico&family=Roboto&family=Courgette&display=swap" rel="stylesheet">
+  <style>
+  .velo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.3); /* Ajusta el 0.7 para más o menos transparencia */
+  z-index: 1;
+  pointer-events: none;
+}
+body {
+  margin: 0;
+  padding: 0;
+  background: url(fondo.jpg) center center / cover no-repeat fixed;
+  font-family: 'Roboto', sans-serif;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+    }
+
+    .palabra {
+      position: absolute;
+      top: -50px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-weight: bold;
+      white-space: nowrap;
+      animation-name: caer;
+      animation-timing-function: linear;
+      animation-fill-mode: forwards;
+      animation-duration: var(--dur);
+      animation-delay: var(--delay);
+      transform: rotate(var(--rot)) scale(var(--scale));
+      transform-origin: center;
+      left: var(--x);
+      font-size: var(--size);
+      color: var(--color);
+      background-color: var(--bg);
+      font-family: var(--font);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 5;
+    }
+
+    @keyframes caer {
+      0% {
+        transform: translateY(0) translateX(0) rotate(var(--rot)) scale(var(--scale));
+        opacity: 0;
+      }
+      10% { opacity: 1; }
+      100% {
+        transform: translateY(110vh) translateX(var(--shift)) rotate(var(--rot)) scale(var(--scale));
+        opacity: 0;
+      }
+    }
+
+    .pregunta {
+      position: absolute;
+      top: 100px;
+      bottom: 500px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      background-color: rgba(255, 255, 255, 0.6);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      z-index: 10;
+    }
+
+    .pregunta h1 {
+      margin-bottom: 12px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.2rem;
+      color: #d46a6a;
+    }
+
+    button {
+      padding: 10px 18px;
+      margin: 8px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      background-color: #ffb5a7;
+      color: white;
+      transition: background-color 0.25s;
+    }
+
+    button:hover {
+      background-color: #f08080;
+    }
+    .corazon {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Heart_corazón.svg/1024px-Heart_corazón.svg.png') no-repeat center;
+  background-size: contain;
+  animation: flotarCorazon 8s linear infinite;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.6;
+    .estrella {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Star_icon_stylized.svg/1024px-Star_icon_stylized.svg.png') no-repeat center;
+  background-size: contain;
+  animation: flotarCorazon 9s linear infinite;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.6;
+}
+
+}
+
+@keyframes flotarCorazon {
+  0% {
+    transform: translateY(100vh) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-120vh) scale(1.2);
+    opacity: 0;
+  }
+}
+  </style>
+</head>
+<script>
+    function crearEstrella() {
+  const estrella = document.createElement("div");
+  estrella.className = "estrella";
+  estrella.style.left = Math.random() * window.innerWidth + "px";
+  estrella.style.animationDuration = (7 + Math.random() * 3).toFixed(2) + "s";
+  document.body.appendChild(estrella);
+  }
+  function crearCorazon() {
+    const corazon = document.createElement("div");
+    corazon.className = "corazon";
+    corazon.style.left = Math.random() * window.innerWidth + "px";
+    corazon.style.animationDuration = (6 + Math.random() * 4).toFixed(2) + "s";
+    document.body.appendChild(corazon);
+  setTimeout(() => {
+    if (estrella && estrella.parentNode) {
+      estrella.parentNode.removeChild(estrella);
+    }
+  }, 10000);
+  setInterval(crearCorazon, 800);
+  setInterval(crearEstrella, 1000);
+
+}
+
+    setTimeout(() => {
+      if (corazon && corazon.parentNode) {
+        corazon.parentNode.removeChild(corazon);
+      }
+    }, 10000);
+</script>
+<body>
+<div class="velo"></div>
+  <div class="pregunta">
+    <h1>Hoy celebramos tu cumpleaños... y nuestro primer mes de amor. ¿Quieres ver lo que preparé?</h1>
+    <button onclick="redirigir('ositos.html')">feliz aniversario amorcito</button>
+    <button onclick="redirigir('gatito.html')">feliz cumpleaños mi amor</button>
+  </div>
+
+  <script>
+    function redirigir(archivo) {
+      window.location.href = archivo;
+    }
+
+    const frases = [
+      "Te amo 💕", "te adoro 💋", "te extraño 💭", "te pienso 🌙",
+      "Mi cielo 🌈", "mi vida 🌸", "mi amor 🌹", "mi corazón 💖",
+      "Mi tesoro 💎", "mi sol 🌞", "mi luna 🌜", "mi estrella 🌠",
+      "Mi razón 💫", "mi ilusión 🌷", "mi destino 💌",
+      "Mi paz 🕊️", "mi alegría 🌻", "mi felicidad 🌼",
+      "Mi sueño cumplido 💍", "mi universo 🌎", "mi todo ❤️",
+      "Mi bombón 🍫", "mi osito 🧸", "mi princesa 👑", "mi rey 🤴",
+      "Mi amorcito 💞", "mi bebé 💕", "mi chiquito 🌸", "mi cielo bello 🌈",
+      "Mi luz ☀️", "mi energía ⚡", "mi sonrisa 😊", "mi ternura 💗",
+      "Mi refugio 🏡", "mi abrazo 🤗", "mi calma 🌿",
+      "Mi inspiración 🎶", "mi magia ✨", "mi fortuna 💰",
+      "Mi locura bonita 😍", "mi razón de vivir 💓",
+      "Mi corazoncito 💘", "mi ángel 😇", "mi razón de sonreír 😁",
+      "Eres mi mitad 💫", "mi complemento 💞", "mi eternidad ♾️",
+      "Feliz cumpleaños 🎂🎉", "amor mío 💐",
+      "Feliz día 🌺", "vida mía 💕", "corazón hermoso 💖",
+      "Feliz cumple, mi amor 🌈🌹", "te mereces el universo 🌎✨",
+      "Eres mi vida 🌸", "mi sueño 🌙", "mi razón 💞",
+      "Mi amor sin fin 💍", "mi estrella brillante 🌟", "mi cielo azul ☁️",
+      "Mi mundo 🌍", "mi cielo 🌤️", "mi corazón enamorado ❤️‍🔥",
+      "Besos 😘", "abrazos 🤍", "caricias suaves 💕", "ternura infinita 💗",
+      "Te pienso 💭", "te sueño 🌙", "te deseo 💋", "te amo 💞",
+      "Eres magia pura ✨", "amor sincero 💗", "dulzura infinita 🍯",
+      "Mi amor eterno 💍", "mi razón de existir 💕",
+      "Mi felicidad 🌻", "mi deseo 🔥", "mi inspiración 🎶",
+      "Te amo más que ayer 💞", "y menos que mañana 💫",
+      "Eres mi hogar 🏡", "mi refugio 🤍", "mi paz 🕊️",
+      "Te adoro tanto 💖", "mi cielo 🌈", "mi vida 🌸",
+      "Amor eterno ♾️", "destino compartido 💫", "corazón fiel ❤️",
+      "Mi flor 🌷", "mi miel 🍯", "mi estrella 🌟", "mi vida 💕",
+      "Mi amor bonito 🌺", "mi sol radiante ☀️", "mi corazón feliz 😍",
+      "Contigo todo 💞", "sin ti nada ❤️",
+      "Eres mi melodía 🎶", "mi poesía 📜", "mi arte 🎨",
+      "Mi universo gira por ti 🌎💫",
+      "Eres el amor más bonito 🌸", "que la vida me regaló 🎁",
+      "Te amo hasta el infinito y más allá ♾️🚀",
+      "Eres mi sueño hecho realidad 🌙💖",
+      "Te amo con el alma 💗", "y con cada suspiro 🌬️",
+      "Feliz cumpleaños 🎂", "amor mío 🌹", "mi razón de todo 💫",
+      "Hoy celebro tu vida 🎉", "y todo lo que eres 💕",
+      "Tu sonrisa ilumina mis días ☀️",
+      "Tu voz es mi calma 🎶",
+      "Tu amor es mi regalo más grande 🎁",
+      "Gracias por existir 🌸", "por amarme 💞", "por quedarte 🤍", "Mi bombón 🍫", "Mi osito 🧸","Mi princesa 👑","Mi rey 🤴","Mi amorcito 💞","Mi bebé 💕","Mi chiquito 🌸","Mi cielo bello 🌈","Mi corazoncito 💘","Mi flor 🌷","Mi miel ","Feliz cumpleaños 🎂",
+"Feliz día 🌺","Feliz aniversario 💐",
+"Hoy celebro tu vida 🎉","Gracias por existir 🌸",
+"Eres mi sueño hecho realidad 🌙💖","Que la vida te regale amor 🎁","Te mereces el universo 🌎✨",
+"Contigo todo 💞","Sin ti nada ","Besos 😘","Abrazos 🤍","Caricias suaves 💕","Ternura infinita 💗","Dulzura 🍯",
+"Ilusión 🌷","Esperanza 🌻","Calma 🌿","Suspiros 🌬️","Amor sincero 💗","Amor eterno 💍","Amor bonito 🌺","Amor puro 🌹","Amor sin fin ♾️","Amor verdadero 💞","Amor profundo 💘",
+"Amor incondicional ❤️","Feliz cumpleaños 🎂","Feliz día 🌺","Feliz aniversario 💐","Hoy celebro tu vida 🎉", "Gracias por existir 🌸","Eres mi sueño hecho realidad 🌙💖","Que la vida te regale amor 🎁","Te mereces el universo 🌎✨","Contigo todo 💞","Sin ti nada ❤️","Mi bombón 🍫","Mi osito 🧸",
+"Mi princesa 👑","Mi reyna 🤴","Mi amorcito 💞","Mi bebé 💕","Mi chiquito 🌸","Mi cielo bello 🌈","Mi corazoncito 💘","Mi flor 🌷","Mi miel 🍯",
+"Mi todo ❤️","Mi razón 💫","Mi complemento 💞","Mi hogar 🏡","Mi refugio 🤗","Mi paz 🕊️","Mi alegría 🌻","Mi felicidad 🌼","Mi inspiración 🎶","Mi magia ✨","Mi locura bonita 😍","Mi razón de vivir 💓","Mi ángel 😇","Mi melodía 🎶",
+"Mi poesía 📜","Mi arte ","Mi universo 🌍","Mi estrella 🌟","Te amo 💕","Te adoro 💋","Te quiero 💗","Te extraño 💭","Te pienso 🌙","Te deseo 💘","Te necesito 🤍","Te sueño 🌠","Te elijo cada día 💞","Te llevo en mi alma 💓","Te amo con locura 😍","Te amo hasta el infinito","y más allá 🚀"
+
+    ];
+
+    const colores = ["#d46a6a", "#ff69b4", "#ff8c94", "#c71585", "#ff1493", "#db7093"];
+    const fondos = ["rgba(255,182,193,0.18)", "rgba(255,240,245,0.22)", "rgba(255,228,225,0.2)", "rgba(255,192,203,0.18)"];
+    const fuentes = ["'Great Vibes', cursive", "'Pacifico', cursive", "'Courgette', cursive", "'Roboto', sans-serif"];
+
+    function crearFrase() {
+      const texto = frases[Math.floor(Math.random() * frases.length)];
+      const palabra = document.createElement("div");
+      palabra.style.setProperty('--dur', (2 + Math.random() * 4).toFixed(2) + 's');
+      palabra.className = "palabra";
+      palabra.textContent = texto;
+
+      const x = Math.random() * window.innerWidth;
+      palabra.style.setProperty('--x', x.toFixed(0) + 'px');
+      palabra.style.setProperty('--shift', (Math.random() * 240 - 120) + 'px');
+      palabra.style.setProperty('--rot', (Math.random() * 60 - 30) + 'deg');
+      palabra.style.setProperty('--scale', (0.85 + Math.random() * 1.2).toFixed(2));
+      palabra.style.setProperty('--dur', (2.5 + Math.random() * 4).toFixed(2) + 's');
+      palabra.style.setProperty('--delay', (Math.random() * 2).toFixed(2) + 's');
+      palabra.style.setProperty('--size', (12 + Math.random() * 18).toFixed(0) + 'px');
+      palabra.style.setProperty('--color', colores[Math.floor(Math.random() * colores.length)]);
+      palabra.style.setProperty('--bg', fondos[Math.floor(Math.random() * fondos.length)]);
+      palabra.style.setProperty('--font', fuentes[Math.floor(Math.random() * fuentes.length)]);
+
+      document.body.appendChild(palabra);
+
+      const totalTime =
+        parseFloat(palabra.style.getPropertyValue('--dur')) * 1000 +
+        parseFloat(palabra.style.getPropertyValue('--delay')) * 1000 + 500;
+
+      setTimeout(() => {
+        if (palabra && palabra.parentNode) {
+          palabra.parentNode.removeChild(palabra);
+        }
+      }, totalTime);
+    }
+
+    // Inicia la lluvia infinita
+    setInterval(crearFrase, 200);
+  </script>
+</body>
+</html>
