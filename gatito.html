@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>¡Feliz Cumpleaños!</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: 'Comic Sans MS', cursive;
+      background: radial-gradient(circle at top, #ffe6f0, #fff0f5);
+      position: relative;
+    }
+
+    h1 {
+      position: fixed;
+      top: 20px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      font-size: 3em;
+      color: #ff3399;
+      text-shadow: 2px 2px #fff;
+      z-index: 10;
+    }
+
+    .falling {
+      position: fixed;
+      top: -10vh;
+      animation: fall linear infinite;
+      z-index: 5;
+      --x-move: 0px;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh) translateX(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) translateX(var(--x-move)) rotate(360deg);
+        opacity: 0.7;
+      }
+    }
+
+    .background-image {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      background-image: url('https://static.vecteezy.com/system/resources/thumbnails/035/318/024/original/birthday-party-background-with-balloons-cake-birthday-celebration-background-free-video.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.3;
+    }
+
+    .envelope {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 320px;
+      height: 220px;
+      background: #ffccdd;
+      border-radius: 10px;
+      box-shadow: 0 0 30px rgba(255, 105, 180, 0.3);
+      cursor: pointer;
+      transition: transform 0.5s ease;
+      z-index: 20;
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #ff99bb;
+      clip-path: polygon(0 0, 100% 0, 50% 60%);
+      transition: transform 0.5s ease;
+      z-index: 2;
+    }
+
+    .letter {
+      position: fixed;
+      top: 60%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90vw;
+      max-width: 700px;
+      max-height: 70vh;
+      background: #fff;
+      border-radius: 20px;
+      padding: 30px;
+      box-sizing: border-box;
+      opacity: 0;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      z-index: 25;
+      overflow-y: auto;
+      font-family: 'Segoe Script', cursive;
+      box-shadow: 0 0 30px rgba(255, 105, 180, 0.3);
+    }
+
+    .letter h2 {
+      text-align: center;
+      color: #ff3399;
+      margin-bottom: 10px;
+    }
+
+    .letter p {
+      font-size: 1em;
+      line-height: 1.5;
+      color: #444;
+      white-space: pre-wrap;
+    }
+
+    .open .flap {
+      transform: rotateX(180deg);
+    }
+
+    .open .letter {
+      opacity: 1;
+      transform: translate(-50%, -40%);
+    }
+
+    /* Original small black book replaced with ring-book visuals */
+    .book { display: none; } /* hide original if present */
+
+    /* ===== ring-book styles ===== */
+    .ring-book {
+      width: 150px;
+      height: 110px;
+      background: linear-gradient(180deg,#fdf6f8,#ffeef6);
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      padding:8px;
+      gap:6px;
+      cursor:pointer;
+      user-select:none;
+      position:absolute;
+      overflow:visible;
+      z-index:16;
+      transition: transform .25s ease, box-shadow .25s ease;
+      border: 2px solid rgba(255,255,255,0.06);
+    }
+
+    .ring-book .spine {
+      position:absolute;
+      left: -14px;
+      top: 8px;
+      bottom: 8px;
+      width: 20px;
+      background: linear-gradient(180deg,#ffdfe9,#ffc7df);
+      border-radius:4px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:4px 2px;
+      box-sizing:border-box;
+      transform: translateZ(0);
+    }
+
+    .ring-book .rings { display:flex; gap:6px; flex-direction:column; }
+    .ring-book .rings .ring {
+      width:10px; height:34px; border-radius:6px;
+      background:linear-gradient(180deg,#e9e9e9,#bfbfbf);
+      box-shadow: inset 0 2px 3px rgba(255,255,255,0.6), 0 3px 8px rgba(0,0,0,0.12);
+      display:flex; align-items:center; justify-content:center; position:relative;
+    }
+    .ring-book .rings .ring::after {
+      content: ''; width:6px; height:6px; border-radius:50%; background:#444;
+    }
+
+    .ring-book .cover-text {
+      font-weight:800; color:#8a1f4a; font-size:13px; text-align:center; line-height:1.1; pointer-events:none;
+    }
+    .ring-book .subtitle { font-size:11px; color:#6b4650; text-align:center; pointer-events:none; }
+    .ring-book .photo-icon {
+      width:54px; height:54px; border-radius:6px;
+      background:linear-gradient(135deg,#fff,#f7f1f4);
+      border:2px dashed rgba(107,70,80,0.08);
+      display:flex; align-items:center; justify-content:center; color:#b55a86; font-weight:800; font-size:18px; pointer-events:none;
+    }
+    .ring-book .hint {
+      position:absolute; bottom:6px; left:50%; transform:translateX(-50%); font-size:10px; color:#4a2e1a;
+      background: rgba(255,255,255,0.9); padding:3px 6px; border-radius:8px; box-shadow:0 4px 8px rgba(0,0,0,0.06); pointer-events:none;
+    }
+
+    .ring-book:active { transform: translateY(-4px) scale(0.995); box-shadow: 0 18px 36px rgba(0,0,0,0.18); }
+    .ring-book.open { transform: translateY(-6px) scale(1.02); box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+
+    /* ===== gallery decorative styles ===== */
+    .gallery {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90vw;
+      max-width: 600px;
+      height: 80vh;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(255, 105, 180, 0.4);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .gallery .frame {
+      width: calc(100% - 32px);
+      max-width: 560px;
+      background: linear-gradient(180deg, rgba(255,240,245,1), rgba(255,250,252,1));
+      border-radius: 14px;
+      padding: 14px;
+      box-sizing: border-box;
+      border: 6px solid;
+      border-image-slice: 1;
+      border-width: 6px;
+      border-image-source: linear-gradient(90deg, #ffb6d5, #ff99bb 40%, #ffd6e8 100%);
+      position: relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .gallery .frame .ribbon {
+      position: absolute;
+      width: 86px;
+      height: 46px;
+      background: linear-gradient(180deg,#ff6fa5,#ff3b83);
+      color: white;
+      font-weight: 800;
+      font-size: 12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius: 6px;
+      box-shadow: 0 6px 18px rgba(255, 105, 180, 0.25);
+    }
+    .gallery .frame .ribbon.left { top: -18px; left: -18px; transform: rotate(-12deg); }
+    .gallery .frame .ribbon.right { top: -18px; right: -18px; transform: rotate(12deg); }
+
+    .gallery img {
+      max-width: 100%;
+      max-height: calc(60vh - 40px);
+      border-radius: 10px;
+      box-shadow: 0 12px 30px rgba(255, 105, 180, 0.16);
+      border: 4px solid rgba(255, 182, 193, 0.85);
+      background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,250,250,0.9));
+      padding: 6px;
+    }
+
+    .gallery .caption {
+      font-weight: 700;
+      color: #8a1f4a;
+      font-size: 1rem;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .gallery .controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .gallery button {
+      padding: 8px 16px;
+      background: #ff3399;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+
+    .gallery .hearts, .gallery .confetti {
+      position: absolute;
+      pointer-events: none;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    .gallery .hearts span {
+      position: absolute;
+      color: rgba(255,20,147,0.95);
+      font-size: 18px;
+      opacity: 0;
+      animation: heartPop 1.2s ease forwards;
+      transform-origin: center;
+    }
+
+    @keyframes heartPop {
+      0% { transform: translateY(8px) scale(0.6); opacity: 0; }
+      30% { transform: translateY(-8px) scale(1.12); opacity: 1; }
+      100% { transform: translateY(-32px) scale(0.9); opacity: 0; }
+    }
+
+    .gallery .confetti span {
+      position: absolute;
+      font-size: 14px;
+      opacity: 0;
+      transform-origin: center;
+      animation: confettiFall 2.2s linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(160px) rotate(360deg); opacity: 0; }
+    }
+
+    .gallery.open { animation: galleryPulse 0.9s ease; }
+    @keyframes galleryPulse {
+      0% { transform: translate(-50%, -50%) scale(.98); opacity: 0; }
+      100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    }
+
+    @media (max-width:520px){
+      .ring-book { width:120px; height:90px; }
+      .ring-book .photo-icon { width:44px; height:44px; }
+      .gallery .frame { padding: 10px; border-width: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="background-image"></div>
+  <h1>🎂 ¡Feliz Cumpleaños! 🎈</h1>
+
+  <!-- Reemplazo limpio de los dos libros negros por libritos anillados -->
+  <div class="ring-book" data-set="0" style="top: 100px; left: 50px;" role="button" aria-label="Abrir librito 1" tabindex="0">
+    <div class="spine" aria-hidden="true">
+      <div class="rings" aria-hidden="true">
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="ring"></div>
+      </div>
+    </div>
+    <div class="cover-text">TE AMO AMOR ❤️</div>
+    <div class="photo-icon">📷</div>
+    <div class="subtitle">Abrir recuerdos</div>
+    <div class="hint">Click: abrir · Click: siguiente</div>
+  </div>
+
+  <div class="ring-book" data-set="1" style="top: 100px; right: 50px;" role="button" aria-label="Abrir librito 2" tabindex="0">
+    <div class="spine" aria-hidden="true">
+      <div class="rings" aria-hidden="true">
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="ring"></div>
+      </div>
+    </div>
+    <div class="cover-text">FELIZ CUMPLE MI AMADA 🎂💖</div>
+    <div class="photo-icon">📸</div>
+    <div class="subtitle">Abrir recuerdos</div>
+    <div class="hint">Click: abrir · Click: siguiente</div>
+  </div>
+
+  <!-- Sobre con carta (sin cambios en estructura) -->
+  <div class="envelope" onclick="this.classList.toggle('open')">
+    <div class="flap"></div>
+    <div class="letter">
+      <h2>Feliz cumpleaños, mi amor 💕</h2>
+      <p>
+Hoy el mundo celebra algo maravilloso: tu cumpleaños. ¡Ya tienes 18 añitos! Qué mágico es verte crecer, florecer, y comenzar esta nueva etapa con tanta luz en los ojos y sueños en el corazón. Desde que llegaste a mi vida, cada día tiene más color, más sentido, más amor. Y hoy, más que nunca, quiero recordarte lo especial que eres para mí. No solo por tu sonrisa que ilumina todo, sino por tu forma de ser, tu ternura, tu fuerza, tu dulzura infinita. Cumples 18, pero sé que tienes muchos más por vivir, por reír, por amar. Y yo quiero estar ahí, en cada uno de ellos. Quiero acompañarte en tus logros, abrazarte en tus dudas, y celebrar contigo cada paso que des. Gracias por existir. Gracias por ser tú. Que este día esté lleno de alegría, de sorpresas bonitas, de abrazos sinceros y de todo el amor que mereces. Y que la vida te regale años llenos de magia, como la que tú traes a la mía. Feliz cumpleaños, mi amor. Te amo con todo mi corazón, y cada año contigo será el mejor regalo. Con todo mi cariño, Tu persona favorita 💕
+      </p>
+    </div>
+  </div>
+
+  <!-- Galería decorada -->
+  <div class="gallery" id="gallery" aria-hidden="true">
+    <div class="frame" id="frame">
+      <div class="ribbon left">TE AMO</div>
+      <div class="ribbon right">FELIZ CUMPLE</div>
+
+      <img id="galleryImage" src="" alt="Recuerdo" />
+      <div class="caption" id="caption">Recuerdo</div>
+
+      <div class="controls">
+        <button id="prevBtn">←</button>
+        <button id="nextBtn">→</button>
+        <button id="closeBtn">Cerrar</button>
+      </div>
+
+      <div class="hearts" id="hearts" aria-hidden="true"></div>
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <script>
+    // Falling emojis
+    const emojis = ['🎈','🎉','🎊','🎁','💖','✨','🥳','🎂','🍰','🌟'];
+    const total = 100;
+    for (let i = 0; i < total; i++) {
+      const el = document.createElement('div');
+      el.className = 'falling';
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (Math.random() * 24 + 16) + 'px';
+      el.style.animationDuration = (Math.random() * 5 + 5) + 's';
+      el.style.animationDelay = Math.random() * 5 + 's';
+      const xMove = (Math.random() * 200 - 100).toFixed(0) + 'px';
+      el.style.setProperty('--x-move', xMove);
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      document.body.appendChild(el);
+    }
+
+    // Photo sets (kept identical)
+    const photoSets = [
+      ['foto1a.jpeg','foto1b.jpeg','foto1c.jpeg','foto1d.jpeg','foto1e.jpeg','foto1f.jpeg','foto1g.jpeg','foto1h.jpeg','foto1i.jpeg'],
+      ['foto2a.jpeg','foto2b.jpeg','foto2c.jpeg','foto2d.jpeg','foto2e.jpeg','foto2f.jpeg','foto2g.jpeg','foto2h.jpeg','foto2i.jpeg']
+    ];
+
+    let currentSet = 0;
+    let currentIndex = 0;
+
+    function openGallery(setIndex) {
+      currentSet = setIndex;
+      currentIndex = 0;
+      updateGalleryImage();
+      const g = document.getElementById('gallery');
+      g.style.display = 'flex';
+      g.classList.add('open');
+      g.setAttribute('aria-hidden','false');
+      triggerDecor();
+    }
+
+    function nextPhoto() {
+      currentIndex = (currentIndex + 1) % photoSets[currentSet].length;
+      updateGalleryImage();
+      triggerDecor();
+    }
+
+    function prevPhoto() {
+      currentIndex = (currentIndex - 1 + photoSets[currentSet].length) % photoSets[currentSet].length;
+      updateGalleryImage();
+      triggerDecor();
+    }
+
+    function closeGallery() {
+      const g = document.getElementById('gallery');
+      g.style.display = 'none';
+      g.classList.remove('open');
+      g.setAttribute('aria-hidden','true');
+      clearDecor();
+    }
+
+    function updateGalleryImage() {
+      const img = document.getElementById('galleryImage');
+      img.src = photoSets[currentSet][currentIndex];
+      img.alt = `Recuerdo ${currentIndex + 1}`;
+      const caption = document.getElementById('caption');
+      caption.textContent = `Recuerdo ${currentIndex + 1} de ${photoSets[currentSet].length}`;
+    }
+
+    // Decorative bursts
+    function triggerDecor() {
+      createHearts(6);
+      createConfetti(10);
+      setTimeout(clearDecor, 2400);
+    }
+    function clearDecor() {
+      const hearts = document.getElementById('hearts');
+      const confetti = document.getElementById('confetti');
+      if (hearts) hearts.innerHTML = '';
+      if (confetti) confetti.innerHTML = '';
+    }
+    function rand(min, max) { return Math.random() * (max - min) + min; }
+    function createHearts(count) {
+      const container = document.getElementById('hearts');
+      if (!container) return;
+      for (let i = 0; i < count; i++) {
+        const s = document.createElement('span');
+        s.textContent = '💗';
+        const left = rand(28, 72);
+        const top = rand(54, 78);
+        s.style.left = left + '%';
+        s.style.top = top + '%';
+        s.style.fontSize = (rand(12, 28)).toFixed(0) + 'px';
+        s.style.animationDelay = (rand(0, 0.3)).toFixed(2) + 's';
+        container.appendChild(s);
+      }
+    }
+    function createConfetti(count) {
+      const container = document.getElementById('confetti');
+      if (!container) return;
+      const colors = ['#ff4b9b','#ffd166','#ff99bb','#ff6fa5','#ffd6e8','#b19cd9'];
+      for (let i = 0; i < count; i++) {
+        const s = document.createElement('span');
+        s.textContent = '🎉';
+        const left = rand(12, 88);
+        s.style.left = left + '%';
+        s.style.top = (rand(6, 18)) + '%';
+        s.style.fontSize = (rand(12, 20)).toFixed(0) + 'px';
+        s.style.opacity = 1;
+        s.style.animationDelay = (rand(0, 0.6)).toFixed(2) + 's';
+        s.style.color = colors[Math.floor(rand(0, colors.length))];
+        container.appendChild(s);
+      }
+    }
+
+    // Controls wiring
+    document.getElementById('nextBtn').addEventListener('click', nextPhoto);
+    document.getElementById('prevBtn').addEventListener('click', prevPhoto);
+    document.getElementById('closeBtn').addEventListener('click', closeGallery);
+
+    // ring-book interaction (integrated without moving original functions)
+    (function(){
+      const books = document.querySelectorAll('.ring-book');
+      books.forEach(book => {
+        let opened = false;
+        const setIndex = parseInt(book.getAttribute('data-set') || '0', 10);
+        book.addEventListener('click', () => {
+          if (!opened) {
+            opened = true;
+            book.classList.add('open');
+            try { openGallery(setIndex); } catch(e){ /* noop */ }
+            setTimeout(()=> book.classList.remove('open'), 420);
+          } else {
+            try { nextPhoto(); } catch(e){ /* noop */ }
+          }
+        });
+        book.addEventListener('keydown', (evt) => {
+          if (evt.key === 'Enter' || evt.key === ' ') { evt.preventDefault(); book.click(); }
+        });
+        book.addEventListener('dblclick', () => { book.classList.remove('open'); opened = false; });
+      });
+
+      // Close gallery clicking outside
+      document.addEventListener('click', (e) => {
+        const g = document.getElementById('gallery');
+        if (!g) return;
+        if (g.style.display === 'flex') {
+          const inside = g.contains(e.target);
+          const isBook = e.target.closest('.ring-book');
+          if (!inside && !isBook) closeGallery();
+        }
+      });
+
+      // keyboard shortcuts
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') nextPhoto();
+        if (e.key === 'ArrowLeft') prevPhoto();
+        if (e.key === 'Escape') closeGallery();
+      });
+    })();
+  </script>
+</body>
+</html>

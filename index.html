@@ -1,28 +1,29 @@
 <!DOCTYPE html>
 <html lang="es">
-</head>
+<head>
   <meta charset="UTF-8">
   <title>Tormenta de Amor</title>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pacifico&family=Roboto&family=Courgette&display=swap" rel="stylesheet">
   <style>
-  .velo {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(255, 255, 255, 0.3); /* Ajusta el 0.7 para más o menos transparencia */
-  z-index: 1;
-  pointer-events: none;
-}
-body {
-  margin: 0;
-  padding: 0;
-  background: url(fondo.jpg) center center / cover no-repeat fixed;
-  font-family: 'Roboto', sans-serif;
-  height: 100vh;
-  overflow: hidden;
-  position: relative;
+    body {
+      margin: 0;
+      padding: 0;
+      background: url(fondo.jpg) center center / cover no-repeat fixed;
+      font-family: 'Roboto', sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .velo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.3);
+      z-index: 1;
+      pointer-events: none;
     }
 
     .palabra {
@@ -65,7 +66,6 @@ body {
     .pregunta {
       position: absolute;
       top: 100px;
-      bottom: 500px;
       left: 50%;
       transform: translateX(-50%);
       text-align: center;
@@ -98,77 +98,47 @@ body {
     button:hover {
       background-color: #f08080;
     }
+
+    .corazon, .estrella {
+      position: absolute;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.6;
+      background-size: contain;
+      background-repeat: no-repeat;
+    }
+
     .corazon {
-  position: absolute;
-  width: 24px;
-  height: 24px;
-  background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Heart_corazón.svg/1024px-Heart_corazón.svg.png') no-repeat center;
-  background-size: contain;
-  animation: flotarCorazon 8s linear infinite;
-  pointer-events: none;
-  z-index: 2;
-  opacity: 0.6;
+      width: 24px;
+      height: 24px;
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Heart_corazón.svg/1024px-Heart_corazón.svg.png');
+      animation: flotarCorazon 8s linear infinite;
+    }
+
     .estrella {
-  position: absolute;
-  width: 20px;
-  height: 20px;
-  background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Star_icon_stylized.svg/1024px-Star_icon_stylized.svg.png') no-repeat center;
-  background-size: contain;
-  animation: flotarCorazon 9s linear infinite;
-  pointer-events: none;
-  z-index: 2;
-  opacity: 0.6;
-}
+      width: 20px;
+      height: 20px;
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Star_icon_stylized.svg/1024px-Star_icon_stylized.svg.png');
+      animation: flotarCorazon 9s linear infinite;
+    }
 
-}
-
-@keyframes flotarCorazon {
-  0% {
-    transform: translateY(100vh) scale(1);
-    opacity: 0.6;
-  }
-  50% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-120vh) scale(1.2);
-    opacity: 0;
-  }
-}
+    @keyframes flotarCorazon {
+      0% {
+        transform: translateY(100vh) scale(1);
+        opacity: 0.6;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-120vh) scale(1.2);
+        opacity: 0;
+      }
+    }
   </style>
 </head>
-<script>
-    function crearEstrella() {
-  const estrella = document.createElement("div");
-  estrella.className = "estrella";
-  estrella.style.left = Math.random() * window.innerWidth + "px";
-  estrella.style.animationDuration = (7 + Math.random() * 3).toFixed(2) + "s";
-  document.body.appendChild(estrella);
-  }
-  function crearCorazon() {
-    const corazon = document.createElement("div");
-    corazon.className = "corazon";
-    corazon.style.left = Math.random() * window.innerWidth + "px";
-    corazon.style.animationDuration = (6 + Math.random() * 4).toFixed(2) + "s";
-    document.body.appendChild(corazon);
-  setTimeout(() => {
-    if (estrella && estrella.parentNode) {
-      estrella.parentNode.removeChild(estrella);
-    }
-  }, 10000);
-  setInterval(crearCorazon, 800);
-  setInterval(crearEstrella, 1000);
-
-}
-
-    setTimeout(() => {
-      if (corazon && corazon.parentNode) {
-        corazon.parentNode.removeChild(corazon);
-      }
-    }, 10000);
-</script>
 <body>
-<div class="velo"></div>
+  <div class="velo"></div>
   <div class="pregunta">
     <h1>Hoy celebramos tu cumpleaños... y nuestro primer mes de amor. ¿Quieres ver lo que preparé?</h1>
     <button onclick="redirigir('ositos.html')">feliz aniversario amorcito</button>
@@ -180,8 +150,38 @@ body {
       window.location.href = archivo;
     }
 
-    const frases = [
-      "Te amo 💕", "te adoro 💋", "te extraño 💭", "te pienso 🌙",
+    function crearEstrella() {
+      const estrella = document.createElement("div");
+      estrella.className = "estrella";
+      estrella.style.left = Math.random() * window.innerWidth + "px";
+      estrella.style.animationDuration = (7 + Math.random() * 3).toFixed(2) + "s";
+      document.body.appendChild(estrella);
+
+      setTimeout(() => {
+        if (estrella && estrella.parentNode) {
+          estrella.parentNode.removeChild(estrella);
+        }
+      }, 10000);
+    }
+
+    function crearCorazon() {
+      const corazon = document.createElement("div");
+      corazon.className = "corazon";
+      corazon.style.left = Math.random() * window.innerWidth + "px";
+      corazon.style.animationDuration = (6 + Math.random() * 4).toFixed(2) + "s";
+      document.body.appendChild(corazon);
+
+      setTimeout(() => {
+        if (corazon && corazon.parentNode) {
+          corazon.parentNode.removeChild(corazon);
+        }
+      }, 10000);
+    }
+
+    setInterval(crearCorazon, 800);
+    setInterval(crearEstrella, 1200);
+
+    const frases = [      "Te amo 💕", "te adoro 💋", "te extraño 💭", "te pienso 🌙",
       "Mi cielo 🌈", "mi vida 🌸", "mi amor 🌹", "mi corazón 💖",
       "Mi tesoro 💎", "mi sol 🌞", "mi luna 🌜", "mi estrella 🌠",
       "Mi razón 💫", "mi ilusión 🌷", "mi destino 💌",
@@ -233,10 +233,7 @@ body {
 "Amor incondicional ❤️","Feliz cumpleaños 🎂","Feliz día 🌺","Feliz aniversario 💐","Hoy celebro tu vida 🎉", "Gracias por existir 🌸","Eres mi sueño hecho realidad 🌙💖","Que la vida te regale amor 🎁","Te mereces el universo 🌎✨","Contigo todo 💞","Sin ti nada ❤️","Mi bombón 🍫","Mi osito 🧸",
 "Mi princesa 👑","Mi reyna 🤴","Mi amorcito 💞","Mi bebé 💕","Mi chiquito 🌸","Mi cielo bello 🌈","Mi corazoncito 💘","Mi flor 🌷","Mi miel 🍯",
 "Mi todo ❤️","Mi razón 💫","Mi complemento 💞","Mi hogar 🏡","Mi refugio 🤗","Mi paz 🕊️","Mi alegría 🌻","Mi felicidad 🌼","Mi inspiración 🎶","Mi magia ✨","Mi locura bonita 😍","Mi razón de vivir 💓","Mi ángel 😇","Mi melodía 🎶",
-"Mi poesía 📜","Mi arte ","Mi universo 🌍","Mi estrella 🌟","Te amo 💕","Te adoro 💋","Te quiero 💗","Te extraño 💭","Te pienso 🌙","Te deseo 💘","Te necesito 🤍","Te sueño 🌠","Te elijo cada día 💞","Te llevo en mi alma 💓","Te amo con locura 😍","Te amo hasta el infinito","y más allá 🚀"
-
-    ];
-
+"Mi poesía 📜","Mi arte ","Mi universo 🌍","Mi estrella 🌟","Te amo 💕","Te adoro 💋","Te quiero 💗","Te extraño 💭","Te pienso 🌙","Te deseo 💘","Te necesito 🤍","Te sueño 🌠","Te elijo cada día 💞","Te llevo en mi alma 💓","Te amo con locura 😍","Te amo hasta el infinito","y más allá 🚀"];
     const colores = ["#d46a6a", "#ff69b4", "#ff8c94", "#c71585", "#ff1493", "#db7093"];
     const fondos = ["rgba(255,182,193,0.18)", "rgba(255,240,245,0.22)", "rgba(255,228,225,0.2)", "rgba(255,192,203,0.18)"];
     const fuentes = ["'Great Vibes', cursive", "'Pacifico', cursive", "'Courgette', cursive", "'Roboto', sans-serif"];
@@ -244,7 +241,6 @@ body {
     function crearFrase() {
       const texto = frases[Math.floor(Math.random() * frases.length)];
       const palabra = document.createElement("div");
-      palabra.style.setProperty('--dur', (2 + Math.random() * 4).toFixed(2) + 's');
       palabra.className = "palabra";
       palabra.textContent = texto;
 
@@ -273,7 +269,6 @@ body {
       }, totalTime);
     }
 
-    // Inicia la lluvia infinita
     setInterval(crearFrase, 200);
   </script>
 </body>
